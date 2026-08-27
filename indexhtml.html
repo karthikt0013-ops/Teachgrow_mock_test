@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeachGrow Examination Hall — HTML &amp; Web Technology Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+/* =====================================================
+   TEACHGROW EXAMINATION HALL — STYLESHEET
+   ===================================================== */
+:root{
+  --tg-black:#000000;
+  --tg-bg:#0a0a0b;
+  --tg-dark:#111214;
+  --tg-card:#161719;
+  --tg-card-2:#1c1d20;
+  --tg-border:#2a2b2e;
+  --tg-border-soft:#222325;
+  --tg-white:#f5f5f6;
+  --tg-muted:#9a9a9f;
+  --tg-muted-2:#6c6c72;
+  --tg-green:#3ecf8e;
+  --tg-green-bg:rgba(62,207,142,.12);
+  --tg-red:#f2545b;
+  --tg-red-bg:rgba(242,84,91,.13);
+  --tg-amber:#f2b134;
+  --tg-amber-bg:rgba(242,177,52,.13);
+  --tg-blue:#5b8def;
+  --tg-blue-bg:rgba(91,141,239,.13);
+  --font-display:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --radius:10px;
+  --radius-sm:6px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background:var(--tg-bg);
+  color:var(--tg-white);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--tg-white);color:var(--tg-black);}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:var(--tg-dark);}
+::-webkit-scrollbar-thumb{background:var(--tg-border);border-radius:8px;}
+::-webkit-scrollbar-thumb:hover{background:#3a3b3e;}
+a{color:inherit;}
+button{font-family:inherit;}
+:focus-visible{outline:2px solid var(--tg-white);outline-offset:2px;}
+
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* ---------- Brand / Logo (placeholder — swap for real TeachGrow logo asset) ---------- */
+/* NOTE FOR TEACHGROW: no logo image file was supplied with this build. This wordmark
+   is a drop-in placeholder. To use the real logo, replace the .tg-logo markup with:
+   <img src="teachgrow-logo.png" class="tg-logo-img" alt="TeachGrow"> and delete the
+   .tg-logo-mark / .tg-logo-text spans below. Search "LOGO SLOT" in this file. */
+.tg-logo{display:flex;align-items:center;gap:10px;letter-spacing:.01em;}
+.tg-logo-mark{
+  width:30px;height:30px;border:1.5px solid var(--tg-white);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:var(--font-display);font-weight:700;font-size:14px;
+}
+.tg-logo-text{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em;}
+.tg-logo-text small{display:block;font-family:var(--font-body);font-weight:500;font-size:9.5px;letter-spacing:.14em;color:var(--tg-muted);text-transform:uppercase;margin-top:1px;}
+.tg-logo-img{height:30px;width:auto;object-fit:contain;} /* LOGO SLOT */
+.tg-logo-lg .tg-logo-mark{width:52px;height:52px;border-radius:12px;font-size:22px;border-width:2px;}
+.tg-logo-lg .tg-logo-text{font-size:26px;}
+.tg-logo-lg .tg-logo-text small{font-size:11px;}
+
+/* ---------- Layout shells ---------- */
+.tg-topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;background:rgba(10,10,11,.85);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--tg-border-soft);
+}
+.tg-container{max-width:1180px;margin:0 auto;padding:0 28px;}
+.tg-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  appearance:none;border:1px solid var(--tg-border);background:var(--tg-card-2);color:var(--tg-white);
+  padding:12px 22px;border-radius:var(--radius-sm);font-size:14.5px;font-weight:600;
+  cursor:pointer;transition:transform .12s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);
+}
+.btn:hover{background:#232427;border-color:#3a3b3e;}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn:disabled:hover{background:var(--tg-card-2);}
+.btn-primary{background:var(--tg-white);color:var(--tg-black);border-color:var(--tg-white);}
+.btn-primary:hover{background:#e2e2e3;}
+.btn-danger{background:var(--tg-red);border-color:var(--tg-red);color:#fff;}
+.btn-danger:hover{background:#ff6a70;}
+.btn-ghost{background:transparent;}
+.btn-lg{padding:15px 30px;font-size:15.5px;border-radius:var(--radius);}
+.btn-sm{padding:8px 14px;font-size:13px;}
+.btn-block{width:100%;justify-content:center;}
+
+/* ---------- Cards ---------- */
+.card{background:var(--tg-card);border:1px solid var(--tg-border-soft);border-radius:var(--radius);padding:22px;}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tg-muted);}
+
+/* =====================================================
+   HOME SCREEN
+   ===================================================== */
+.hero{
+  border-bottom:1px solid var(--tg-border-soft);
+  background:
+    radial-gradient(700px 320px at 15% -10%, rgba(255,255,255,.05), transparent 60%),
+    radial-gradient(600px 300px at 100% 0%, rgba(255,255,255,.03), transparent 60%);
+}
+.hero-inner{max-width:900px;margin:0 auto;padding:88px 28px 60px;text-align:center;}
+.hero h1{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(34px,5vw,54px);
+  margin:22px 0 12px;letter-spacing:-.01em;line-height:1.05;
+}
+.hero .sub{font-size:16px;color:var(--tg-muted);font-weight:500;margin-bottom:18px;}
+.hero .desc{max-width:520px;margin:0 auto 34px;color:var(--tg-muted);line-height:1.65;font-size:15px;}
+
+.detail-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  max-width:900px;margin:0 auto;padding:0 28px 60px;
+}
+.detail-card{
+  background:var(--tg-card);border:1px solid var(--tg-border-soft);border-radius:var(--radius);
+  padding:20px;text-align:left;
+}
+.detail-card .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tg-muted-2);margin-bottom:8px;}
+.detail-card .v{font-family:var(--font-display);font-size:22px;font-weight:700;}
+
+.section-title{
+  font-family:var(--font-display);font-weight:700;font-size:22px;margin:0 0 18px;
+  display:flex;align-items:center;gap:10px;
+}
+.instructions-block{max-width:900px;margin:0 auto;padding:0 28px 90px;}
+.instructions-list{list-style:none;margin:0;padding:0;counter-reset:inst;}
+.instructions-list li{
+  counter-increment:inst;position:relative;padding:12px 0 12px 40px;
+  border-bottom:1px solid var(--tg-border-soft);font-size:14.5px;color:#dcdcde;line-height:1.6;
+}
+.instructions-list li:last-child{border-bottom:none;}
+.instructions-list li::before{
+  content:counter(inst,decimal-leading-zero);position:absolute;left:0;top:11px;
+  font-family:var(--font-mono);font-size:12px;color:var(--tg-muted-2);
+}
+.cta-row{max-width:900px;margin:0 auto;padding:0 28px 40px;text-align:center;}
+
+/* Attempt history */
+.history-wrap{max-width:900px;margin:0 auto;padding:0 28px 100px;}
+.history-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.history-table th{
+  text-align:left;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--tg-muted-2);padding:10px 12px;border-bottom:1px solid var(--tg-border);
+}
+.history-table td{padding:13px 12px;border-bottom:1px solid var(--tg-border-soft);}
+.history-table tr:hover td{background:#151618;}
+.pill{padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.02em;}
+.pill-pass{background:var(--tg-green-bg);color:var(--tg-green);}
+.pill-fail{background:var(--tg-red-bg);color:var(--tg-red);}
+.empty-state{padding:40px;text-align:center;color:var(--tg-muted);font-size:14px;}
+
+/* =====================================================
+   STUDENT DETAILS / INSTRUCTIONS CONFIRM
+   ===================================================== */
+.form-row{margin-bottom:18px;}
+.form-row label{display:block;font-size:12.5px;font-weight:600;color:var(--tg-muted);margin-bottom:7px;letter-spacing:.02em;}
+.form-row input, .form-row select{
+  width:100%;background:var(--tg-dark);border:1px solid var(--tg-border);color:var(--tg-white);
+  padding:12px 14px;border-radius:var(--radius-sm);font-size:14.5px;font-family:var(--font-body);
+  transition:border-color .15s ease;
+}
+.form-row input:focus, .form-row select:focus{border-color:var(--tg-white);outline:none;}
+.field-error{color:var(--tg-red);font-size:12px;margin-top:6px;display:none;}
+.field-error.show{display:block;}
+.checkbox-row{display:flex;align-items:flex-start;gap:12px;padding:18px 0;border-top:1px solid var(--tg-border-soft);margin-top:6px;}
+.checkbox-row input[type=checkbox]{width:18px;height:18px;margin-top:1px;accent-color:var(--tg-white);flex-shrink:0;}
+.checkbox-row label{font-size:13.5px;color:#dcdcde;line-height:1.5;}
+
+/* =====================================================
+   EXAM SCREEN
+   ===================================================== */
+.exam-header{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 22px;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--tg-border-soft);
+}
+.exam-header-center{font-family:var(--font-display);font-weight:600;font-size:14.5px;color:var(--tg-muted);}
+.timer-box{
+  font-family:var(--font-mono);font-size:19px;font-weight:600;padding:8px 16px;border-radius:var(--radius-sm);
+  background:var(--tg-card-2);border:1px solid var(--tg-border);letter-spacing:.03em;display:flex;align-items:center;gap:8px;
+}
+.timer-box .tlabel{font-family:var(--font-body);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tg-muted-2);font-weight:700;}
+.timer-box.warn{background:var(--tg-amber-bg);border-color:var(--tg-amber);color:var(--tg-amber);}
+.timer-box.crit{background:var(--tg-red-bg);border-color:var(--tg-red);color:var(--tg-red);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+
+.exam-body{display:grid;grid-template-columns:1fr 300px;gap:0;min-height:calc(100vh - 61px);align-items:start;}
+.question-pane{padding:30px 34px;border-right:1px solid var(--tg-border-soft);min-height:calc(100vh - 61px);}
+.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.q-count{font-family:var(--font-mono);font-size:12px;color:var(--tg-muted);letter-spacing:.05em;}
+.q-marks{font-family:var(--font-mono);font-size:12px;background:var(--tg-card-2);border:1px solid var(--tg-border);padding:4px 10px;border-radius:20px;color:var(--tg-white);}
+.q-section-tag{font-size:11px;font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tg-muted-2);}
+.q-text{font-size:18px;line-height:1.6;font-weight:500;margin:6px 0 22px;}
+.code-snippet{
+  background:var(--tg-dark);border:1px solid var(--tg-border);border-radius:var(--radius-sm);
+  padding:16px 18px;font-family:var(--font-mono);font-size:13px;line-height:1.65;color:#d7d7d9;
+  white-space:pre;overflow-x:auto;margin:0 0 22px;
+}
+
+.omr-option{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--tg-border-soft);
+  border-radius:var(--radius-sm);margin-bottom:10px;cursor:pointer;transition:border-color .15s ease, background .15s ease;
+  background:var(--tg-card);
+}
+.omr-option:hover{border-color:#3a3b3e;background:var(--tg-card-2);}
+.omr-option.selected{border-color:var(--tg-white);background:var(--tg-card-2);}
+.omr-bubble{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--tg-muted-2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:all .15s ease;
+}
+.omr-option.selected .omr-bubble{border-color:var(--tg-white);background:var(--tg-white);}
+.omr-bubble-inner{width:10px;height:10px;border-radius:50%;background:var(--tg-black);opacity:0;transform:scale(0);transition:all .12s ease;}
+.omr-option.selected .omr-bubble-inner{opacity:1;transform:scale(1);}
+.omr-multi .omr-bubble{border-radius:6px;}
+.omr-multi .omr-bubble-inner{border-radius:2px;}
+.omr-letter{font-family:var(--font-mono);font-weight:700;color:var(--tg-muted);font-size:13px;width:16px;}
+.omr-option.selected .omr-letter{color:var(--tg-white);}
+.omr-text{font-size:14.5px;color:#e4e4e5;}
+.select-hint{font-size:12px;color:var(--tg-amber);margin-bottom:14px;font-weight:600;}
+
+.q-actions-row{display:flex;align-items:center;justify-content:space-between;margin-top:30px;flex-wrap:wrap;gap:10px;}
+.q-actions-left{display:flex;gap:10px;flex-wrap:wrap;}
+.flag-btn{background:var(--tg-card-2);border:1px solid var(--tg-border);}
+.flag-btn.active{background:var(--tg-amber-bg);border-color:var(--tg-amber);color:var(--tg-amber);}
+.nav-btns{display:flex;justify-content:space-between;margin-top:26px;gap:12px;}
+
+/* Navigator */
+.navigator{padding:22px 18px;position:sticky;top:61px;max-height:calc(100vh - 61px);overflow-y:auto;}
+.navigator h3{font-family:var(--font-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tg-muted);margin:0 0 14px;}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px;}
+.nav-cell{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;
+  font-family:var(--font-mono);font-size:12.5px;font-weight:600;cursor:pointer;
+  border:1.5px solid var(--tg-border);background:var(--tg-card-2);color:var(--tg-muted);
+  transition:all .12s ease;
+}
+.nav-cell:hover{border-color:#4a4b4e;}
+.nav-cell.visited{color:var(--tg-white);}
+.nav-cell.answered{background:var(--tg-green-bg);border-color:var(--tg-green);color:var(--tg-green);}
+.nav-cell.flagged{background:var(--tg-amber-bg);border-color:var(--tg-amber);color:var(--tg-amber);}
+.nav-cell.answered.flagged{background:linear-gradient(135deg,var(--tg-green-bg) 50%,var(--tg-amber-bg) 50%);border-color:var(--tg-amber);}
+.nav-cell.current{border-color:var(--tg-red);box-shadow:0 0 0 2px rgba(242,84,91,.25);}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--tg-muted);border-top:1px solid var(--tg-border-soft);padding-top:16px;}
+.legend-item{display:flex;align-items:center;gap:9px;}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+.navigator-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.navigator-summary div{background:var(--tg-card-2);border:1px solid var(--tg-border-soft);border-radius:6px;padding:8px 10px;}
+.navigator-summary .n{font-family:var(--font-mono);font-weight:700;font-size:16px;}
+.navigator-summary .l{font-size:9.5px;color:var(--tg-muted-2);letter-spacing:.06em;text-transform:uppercase;}
+
+/* ---------- Code editor ---------- */
+.editor-wrap{border:1px solid var(--tg-border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;background:var(--tg-dark);}
+.editor-tabs{display:flex;border-bottom:1px solid var(--tg-border);}
+.editor-tab{padding:9px 16px;font-size:11.5px;font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tg-muted);background:var(--tg-card);border-right:1px solid var(--tg-border);}
+.editor-tab.active{color:var(--tg-white);background:var(--tg-dark);}
+.code-editor-area{
+  width:100%;min-height:260px;background:var(--tg-dark);color:#e7e7e9;border:none;resize:vertical;
+  font-family:var(--font-mono);font-size:13.5px;line-height:1.6;padding:16px 18px;outline:none;tab-size:2;
+}
+.editor-actions{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--tg-border);background:var(--tg-card);flex-wrap:wrap;}
+.preview-wrap{border:1px solid var(--tg-border);border-radius:var(--radius);overflow:hidden;background:#fff;}
+.preview-label{background:var(--tg-card);color:var(--tg-muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-bottom:1px solid var(--tg-border);}
+.preview-frame{width:100%;height:280px;border:none;display:block;background:#fff;}
+
+/* ---------- Modals ---------- */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(3px);
+  z-index:100;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.active{display:flex;}
+.modal{
+  background:var(--tg-card);border:1px solid var(--tg-border);border-radius:14px;
+  max-width:460px;width:100%;padding:28px;
+}
+.modal h3{font-family:var(--font-display);font-size:19px;margin:0 0 10px;}
+.modal p{color:var(--tg-muted);font-size:14px;line-height:1.6;margin:0 0 20px;}
+.modal-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+.modal-stats div{background:var(--tg-dark);border:1px solid var(--tg-border-soft);border-radius:8px;padding:12px;}
+.modal-stats .n{font-family:var(--font-mono);font-weight:700;font-size:20px;}
+.modal-stats .l{font-size:10.5px;color:var(--tg-muted-2);text-transform:uppercase;letter-spacing:.06em;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+.warning-banner{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:90;
+  background:var(--tg-red);color:#fff;padding:14px 24px;border-radius:10px;font-weight:600;font-size:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);display:none;align-items:center;gap:10px;
+}
+.warning-banner.show{display:flex;}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:90;
+  background:var(--tg-card-2);border:1px solid var(--tg-border);color:var(--tg-white);
+  padding:12px 20px;border-radius:9px;font-size:13.5px;box-shadow:0 10px 24px rgba(0,0,0,.4);
+  display:none;
+}
+.toast.show{display:block;}
+
+/* =====================================================
+   RESULT SCREEN
+   ===================================================== */
+.result-hero{text-align:center;padding:70px 24px 30px;}
+.result-score{font-family:var(--font-display);font-size:64px;font-weight:700;margin:14px 0 4px;}
+.result-pct{font-size:20px;color:var(--tg-muted);font-weight:600;margin-bottom:24px;}
+.status-badge{display:inline-block;padding:8px 22px;border-radius:30px;font-weight:700;font-size:14px;letter-spacing:.03em;}
+.status-badge.pass{background:var(--tg-green-bg);color:var(--tg-green);}
+.status-badge.fail{background:var(--tg-red-bg);color:var(--tg-red);}
+.result-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:900px;margin:36px auto 0;padding:0 24px;}
+.result-card{background:var(--tg-card);border:1px solid var(--tg-border-soft);border-radius:var(--radius);padding:20px;text-align:center;}
+.result-card .n{font-family:var(--font-mono);font-size:26px;font-weight:700;}
+.result-card .l{font-size:11px;color:var(--tg-muted-2);text-transform:uppercase;letter-spacing:.06em;margin-top:6px;}
+.progress-track{max-width:900px;margin:32px auto 0;padding:0 24px;}
+.progress-bar-bg{height:10px;background:var(--tg-dark);border:1px solid var(--tg-border);border-radius:10px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:var(--tg-white);border-radius:10px;transition:width .8s ease;}
+.result-ctas{text-align:center;padding:44px 24px 90px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* =====================================================
+   ANSWER REVIEW
+   ===================================================== */
+.review-item{border:1px solid var(--tg-border-soft);border-radius:var(--radius);padding:22px;margin-bottom:16px;background:var(--tg-card);}
+.review-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.review-num{font-family:var(--font-mono);font-size:12px;color:var(--tg-muted);}
+.verdict{font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.02em;}
+.verdict.correct{background:var(--tg-green-bg);color:var(--tg-green);}
+.verdict.wrong{background:var(--tg-red-bg);color:var(--tg-red);}
+.verdict.skipped{background:var(--tg-border-soft);color:var(--tg-muted);}
+.review-q{font-size:15.5px;font-weight:500;margin-bottom:14px;line-height:1.55;}
+.answer-row{font-size:13.5px;margin-bottom:6px;color:#dcdcde;}
+.answer-row b{color:var(--tg-muted);font-weight:600;margin-right:6px;}
+.explain-box{margin-top:12px;padding:12px 14px;background:var(--tg-dark);border-left:2px solid var(--tg-border);border-radius:6px;font-size:13px;color:var(--tg-muted);line-height:1.6;}
+.eval-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;}
+.eval-table th{text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tg-muted-2);padding:8px 10px;border-bottom:1px solid var(--tg-border);}
+.eval-table td{padding:9px 10px;border-bottom:1px solid var(--tg-border-soft);}
+.eval-pass{color:var(--tg-green);font-weight:700;}
+.eval-fail{color:var(--tg-red);font-weight:700;}
+.review-code{background:var(--tg-dark);border:1px solid var(--tg-border);border-radius:8px;padding:14px;font-family:var(--font-mono);font-size:12.5px;white-space:pre-wrap;word-break:break-word;color:#d7d7d9;max-height:220px;overflow-y:auto;margin-top:8px;}
+.review-filter{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.chip{padding:7px 14px;border-radius:20px;font-size:12.5px;font-weight:600;background:var(--tg-card-2);border:1px solid var(--tg-border);cursor:pointer;color:var(--tg-muted);}
+.chip.active{background:var(--tg-white);color:var(--tg-black);border-color:var(--tg-white);}
+
+/* misc */
+.security-note{font-size:11.5px;color:var(--tg-muted-2);text-align:center;padding:18px 24px;border-top:1px solid var(--tg-border-soft);max-width:700px;margin:0 auto;line-height:1.6;}
+.fs-gate{max-width:520px;margin:60px auto;text-align:center;padding:40px 30px;}
+.hidden{display:none !important;}
+
+@media (max-width:920px){
+  .exam-body{grid-template-columns:1fr;}
+  .navigator{position:static;max-height:none;border-top:1px solid var(--tg-border-soft);}
+  .question-pane{border-right:none;padding:22px 18px;}
+  .detail-grid{grid-template-columns:1fr 1fr;}
+  .result-cards{grid-template-columns:1fr 1fr;}
+  .nav-grid{grid-template-columns:repeat(6,1fr);}
+}
+@media (max-width:560px){
+  .tg-topbar{padding:12px 16px;}
+  .exam-header{padding:10px 12px;flex-wrap:wrap;gap:8px;}
+  .exam-header-center{order:3;width:100%;text-align:center;font-size:12px;}
+  .detail-grid{grid-template-columns:1fr;}
+  .result-cards{grid-template-columns:1fr 1fr;}
+  .history-table{font-size:12px;}
+  .history-table th:nth-child(2),.history-table td:nth-child(2){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     SCREEN 1 — HOME / EXAMINATION LOBBY
+     ===================================================== -->
+<section id="screen-home" class="screen active">
+  <div class="tg-topbar">
+    <div class="tg-logo">
+      <!-- LOGO SLOT -->
+      <span class="tg-logo-mark">TG</span>
+      <span class="tg-logo-text">TeachGrow<small>Examination Hall</small></span>
+    </div>
+    <div class="eyebrow">MOCK ASSESSMENT PLATFORM</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="tg-logo tg-logo-lg" style="justify-content:center;">
+        <span class="tg-logo-mark">TG</span>
+      </div>
+      <h1>TeachGrow Examination Hall</h1>
+      <div class="sub">HTML &amp; Web Technology Assessment</div>
+      <p class="desc">Test your HTML knowledge through theory, code analysis, and practical coding challenges — with an integrated live compiler, right in your browser.</p>
+    </div>
+  </div>
+
+  <div class="tg-container" style="padding-top:48px;">
+    <h2 class="section-title">Examination Details</h2>
+  </div>
+  <div class="detail-grid">
+    <div class="detail-card"><div class="k">Total Questions</div><div class="v" id="statTotalQ">30</div></div>
+    <div class="detail-card"><div class="k">Maximum Marks</div><div class="v" id="statMaxMarks">100</div></div>
+    <div class="detail-card"><div class="k">Duration</div><div class="v">60 Min</div></div>
+    <div class="detail-card"><div class="k">Passing Percentage</div><div class="v">40%</div></div>
+    <div class="detail-card"><div class="k">Subject</div><div class="v" style="font-size:16px;">HTML &amp; Web Tech</div></div>
+    <div class="detail-card"><div class="k">Difficulty</div><div class="v" style="font-size:16px;">Beginner → Advanced</div></div>
+  </div>
+
+  <div class="instructions-block">
+    <h2 class="section-title">Examination Instructions</h2>
+    <ol class="instructions-list">
+      <li>The examination contains <span id="instTotalQ">30</span> questions, including tricky conceptual questions and practical coding tasks — read each question carefully.</li>
+      <li>Maximum marks are <span id="instMaxMarks">100</span>.</li>
+      <li>Examination duration is 60 minutes.</li>
+      <li>There is no negative marking.</li>
+      <li>The timer starts when the examination begins.</li>
+      <li>The examination will automatically submit when the timer reaches zero.</li>
+      <li>Answers are automatically saved.</li>
+      <li>Students can navigate freely between questions.</li>
+      <li>Students can mark questions for review.</li>
+      <li>Students should remain on the examination screen.</li>
+      <li>Leaving the examination tab will generate a warning.</li>
+      <li>Repeated tab switching can automatically submit the examination.</li>
+      <li>Students should use the built-in HTML editor for coding questions.</li>
+      <li>Students do not need to open another website or compiler.</li>
+    </ol>
+  </div>
+
+  <div class="cta-row">
+    <button class="btn btn-primary btn-lg" onclick="goTo('details')">START EXAMINATION →</button>
+  </div>
+
+  <div class="history-wrap">
+    <h2 class="section-title">Previous Attempts</h2>
+    <div id="historyContainer"></div>
+  </div>
+
+  <div class="security-note">
+    TeachGrow Examination Hall is a browser-based mock-test platform intended for classroom use. It provides deterrence-level monitoring (tab-switch detection, fullscreen tracking) — it is not a secure, tamper-proof proctoring system.
+  </div>
+</section>
+
+<!-- =====================================================
+     SCREEN 2 — STUDENT DETAILS
+     ===================================================== -->
+<section id="screen-details" class="screen">
+  <div class="tg-topbar">
+    <div class="tg-logo"><span class="tg-logo-mark">TG</span><span class="tg-logo-text">TeachGrow<small>Examination Hall</small></span></div>
+  </div>
+  <div class="tg-wrap">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px;">STEP 1 OF 3</div>
+      <h2 class="section-title" style="margin-bottom:24px;">Candidate Information</h2>
+
+      <div class="form-row">
+        <label for="inpName">Student Name</label>
+        <input type="text" id="inpName" placeholder="e.g. Ananya Sharma" autocomplete="off">
+        <div class="field-error" id="errName">Please enter your full name.</div>
+      </div>
+      <div class="form-row">
+        <label for="inpRoll">Student ID / Roll Number</label>
+        <input type="text" id="inpRoll" placeholder="e.g. TG-2026-014" autocomplete="off">
+        <div class="field-error" id="errRoll">Please enter your student ID / roll number.</div>
+      </div>
+      <div class="form-row">
+        <label for="inpBatch">Batch</label>
+        <input type="text" id="inpBatch" placeholder="e.g. Web Dev — Batch 7" autocomplete="off">
+        <div class="field-error" id="errBatch">Please enter your batch.</div>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-block" onclick="submitStudentDetails()">CONTINUE TO INSTRUCTIONS →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SCREEN 3 — INSTRUCTIONS CONFIRMATION
+     ===================================================== -->
+<section id="screen-instructions" class="screen">
+  <div class="tg-topbar">
+    <div class="tg-logo"><span class="tg-logo-mark">TG</span><span class="tg-logo-text">TeachGrow<small>Examination Hall</small></span></div>
+  </div>
+  <div class="tg-wrap">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px;">STEP 2 OF 3</div>
+      <h2 class="section-title">Please Confirm the Instructions</h2>
+      <ol class="instructions-list" style="margin-top:14px;">
+        <li>The examination contains <span id="instTotalQ2">30</span> questions worth <span id="instMaxMarks2">100</span> marks in total.</li>
+        <li>You have 60 minutes; the timer starts the moment you enter the exam.</li>
+        <li>There is no negative marking for incorrect answers.</li>
+        <li>The exam auto-submits when the timer reaches zero — save your work as you go (it's automatic).</li>
+        <li>You may navigate freely and mark any question for review.</li>
+        <li>Leaving the tab or exiting fullscreen will raise a warning; repeated violations auto-submit the exam.</li>
+        <li>Use the built-in HTML editor and live preview for coding questions — no external tools needed.</li>
+      </ol>
+      <div class="checkbox-row">
+        <input type="checkbox" id="chkInstructions" onchange="onInstructionsCheck()">
+        <label for="chkInstructions">I have read and understood the examination instructions.</label>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="btnEnterExam" disabled onclick="enterFullscreenGate()">ENTER EXAMINATION →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SCREEN 3B — FULLSCREEN GATE
+     ===================================================== -->
+<section id="screen-fsgate" class="screen">
+  <div class="tg-topbar">
+    <div class="tg-logo"><span class="tg-logo-mark">TG</span><span class="tg-logo-text">TeachGrow<small>Examination Hall</small></span></div>
+  </div>
+  <div class="fs-gate card">
+    <div class="eyebrow" style="margin-bottom:10px;">STEP 3 OF 3</div>
+    <h2 class="section-title" style="justify-content:center;">Enter Fullscreen to Begin</h2>
+    <p style="color:var(--tg-muted);font-size:14px;line-height:1.6;margin-bottom:26px;">
+      Fullscreen mode helps you focus and is monitored as part of exam deterrence. It doesn't guarantee perfect security, but exiting it during the exam will raise a warning.
+    </p>
+    <button class="btn btn-primary btn-lg" onclick="beginExam()">ENTER FULLSCREEN &amp; START →</button>
+    <div><button class="btn btn-ghost" style="margin-top:14px;" onclick="beginExam()">Skip fullscreen and start anyway</button></div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SCREEN 4 — EXAMINATION SCREEN
+     ===================================================== -->
+<section id="screen-exam" class="screen">
+  <div class="exam-header">
+    <div class="tg-logo"><span class="tg-logo-mark">TG</span><span class="tg-logo-text" style="font-size:14px;">TeachGrow</span></div>
+    <div class="exam-header-center">HTML &amp; Web Technology Assessment</div>
+    <div class="timer-box" id="timerBox"><span class="tlabel">TIME LEFT</span><span id="timerDisplay">60:00</span></div>
+  </div>
+
+  <div class="exam-body">
+    <div class="question-pane" id="questionPane"><!-- rendered by JS --></div>
+
+    <div class="navigator">
+      <div class="navigator-summary">
+        <div><div class="n" id="sumAnswered">0</div><div class="l">Answered</div></div>
+        <div><div class="n" id="sumFlagged">0</div><div class="l">Flagged</div></div>
+      </div>
+      <h3>Question Paper</h3>
+      <div class="nav-grid" id="navGrid"></div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--tg-card-2);border:1.5px solid var(--tg-border);"></span>Not visited</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--tg-card-2);border:1.5px solid var(--tg-white);"></span>Visited</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--tg-green-bg);border:1.5px solid var(--tg-green);"></span>Answered</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--tg-amber-bg);border:1.5px solid var(--tg-amber);"></span>Flagged</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--tg-card-2);border:1.5px solid var(--tg-red);"></span>Current</div>
+      </div>
+      <button class="btn btn-danger btn-block" style="margin-top:18px;" onclick="openSubmitModal()">SUBMIT EXAMINATION</button>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SCREEN 5 — RESULT
+     ===================================================== -->
+<section id="screen-result" class="screen">
+  <div class="tg-topbar">
+    <div class="tg-logo"><span class="tg-logo-mark">TG</span><span class="tg-logo-text">TeachGrow<small>Examination Hall</small></span></div>
+  </div>
+  <div class="result-hero">
+    <div class="eyebrow">EXAMINATION COMPLETED</div>
+    <div class="result-score" id="resultScore">0 / 100</div>
+    <div class="result-pct" id="resultPct">0%</div>
+    <span class="status-badge" id="resultStatus">—</span>
+  </div>
+  <div class="result-cards">
+    <div class="result-card"><div class="n" id="rCorrect" style="color:var(--tg-green);">0</div><div class="l">Correct</div></div>
+    <div class="result-card"><div class="n" id="rWrong" style="color:var(--tg-red);">0</div><div class="l">Wrong</div></div>
+    <div class="result-card"><div class="n" id="rUnanswered" style="color:var(--tg-muted);">0</div><div class="l">Unanswered</div></div>
+    <div class="result-card"><div class="n" id="rTime">00:00</div><div class="l">Time Taken</div></div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%;"></div></div>
+  </div>
+  <div class="result-ctas">
+    <button class="btn btn-primary btn-lg" onclick="goTo('review')">VIEW ANSWER REVIEW →</button>
+    <button class="btn btn-lg" onclick="exportResultToExcel()">⬇ DOWNLOAD PERFORMANCE (EXCEL)</button>
+    <button class="btn btn-lg" onclick="goHomeFromResult()">BACK TO HOME</button>
+  </div>
+</section>
+
+<!-- =====================================================
+     SCREEN 6 — ANSWER REVIEW
+     ===================================================== -->
+<section id="screen-review" class="screen">
+  <div class="tg-topbar">
+    <div class="tg-logo"><span class="tg-logo-mark">TG</span><span class="tg-logo-text">TeachGrow<small>Examination Hall</small></span></div>
+    <button class="btn btn-sm" onclick="goTo('result')">← Back to Result</button>
+  </div>
+  <div class="tg-container" style="padding-top:36px;padding-bottom:90px;max-width:840px;">
+    <h2 class="section-title">Answer Review</h2>
+    <div class="review-filter">
+      <div class="chip active" data-filter="all" onclick="setReviewFilter('all')" id="reviewAllChip">All 30</div>
+      <div class="chip" data-filter="correct" onclick="setReviewFilter('correct')">Correct</div>
+      <div class="chip" data-filter="wrong" onclick="setReviewFilter('wrong')">Wrong</div>
+      <div class="chip" data-filter="skipped" onclick="setReviewFilter('skipped')">Not Attempted</div>
+    </div>
+    <div id="reviewContainer"></div>
+  </div>
+</section>
+
+<!-- =====================================================
+     MODALS
+     ===================================================== -->
+<div class="modal-overlay" id="modalSubmit">
+  <div class="modal">
+    <h3>Submit your examination?</h3>
+    <p>Once submitted, you cannot return to the active exam session.</p>
+    <div class="modal-stats">
+      <div><div class="n" id="msAnswered">0</div><div class="l">Answered</div></div>
+      <div><div class="n" id="msUnanswered">0</div><div class="l">Unanswered</div></div>
+      <div><div class="n" id="msFlagged">0</div><div class="l">Flagged</div></div>
+      <div><div class="n" id="msTime">60:00</div><div class="l">Time Remaining</div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('modalSubmit')">CONTINUE EXAM</button>
+      <button class="btn btn-danger" onclick="finalSubmit()">SUBMIT EXAM</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalCodeSubmit">
+  <div class="modal">
+    <h3>Submit this code?</h3>
+    <p>You can still continue with other questions, but your code submission for this question will be recorded.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('modalCodeSubmit')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmCodeSubmit()">Submit Code</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalClearHistory">
+  <div class="modal">
+    <h3>Clear attempt history?</h3>
+    <p>This will permanently delete all saved attempt records from this browser. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('modalClearHistory')">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmClearHistory()">Clear History</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalTimeUp">
+  <div class="modal">
+    <h3>TIME'S UP</h3>
+    <p>Your examination time has ended. Your exam is being submitted and scored automatically.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('modalTimeUp'); finishSubmission();">VIEW RESULT</button>
+    </div>
+  </div>
+</div>
+
+<div class="warning-banner" id="warningBanner">⚠ <span id="warningText"></span></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   1. CONFIGURATION
+   ===================================================== */
+const EXAM_CONFIG = {
+  title: "HTML & Web Technology Assessment",
+  duration: 60 * 60,      // seconds
+  totalMarks: 133,
+  passingPercentage: 40,
+  maxWarnings: 3
+};
+const STORAGE_KEY = "teachgrow_exam_session_v1";
+const HISTORY_KEY = "teachgrow_exam_history_v1";
+
+/* =====================================================
+   2. QUESTION BANK
+   =====================================================
+   HOW TO EDIT THIS QUESTION BANK (no other code needs to change):
+
+   • To ADD a question: copy an existing object, give it a new unique "id",
+     put it in the right section, and make sure section mark totals still
+     equal what you intend (the app does not force totals — you control them).
+   • To REMOVE a question: delete its object from the array.
+   • To EDIT a question: change "question" (and "options" / "codeSnippet" if present).
+   • To CHANGE MARKS: change the "marks" number.
+   • To CHANGE THE CORRECT ANSWER:
+       - mcq / code:      "answer" is the index (0-based) of the correct option.
+       - multi_select:    "answer" is an array of correct option indices, e.g. [0,2].
+       - true_false:      "answer" is true or false.
+   • To ADD AN EXPLANATION: edit the "explanation" string (shown in Answer Review).
+   • To ADD A CODING QUESTION: type "coding", provide "starterCode" and a
+     "checks" array — each check is auto-graded (see section 13 below).
+   • To CHANGE CODING REQUIREMENTS: edit the "checks" array's tag/attr/text/min values
+     and "marks" per check. The sum of a coding question's check marks should equal
+     that question's "marks".
+*/
+const QUESTION_BANK = [
+  // ---------- SECTION A — HTML Fundamentals (10 q · 20 marks) ----------
+  {id:1, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:"Which is the correct DOCTYPE declaration for an HTML5 document?",
+   options:["<!DOCTYPE HTML5>","<!DOCTYPE html>","<!DOCTYPE HTML PUBLIC>","<!doctype HTML 5.0>"],
+   answer:1, explanation:"HTML5 uses the short, case-insensitive declaration <!DOCTYPE html> — no public identifier or version number is needed."},
+  {id:2, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:"Which tag defines the largest (most important) heading?",
+   options:["<h6>","<heading>","<h1>","<head>"],
+   answer:2, explanation:"<h1> represents the top-level heading; headings scale down in importance to <h6>."},
+  {id:3, section:"HTML Fundamentals", type:"true_false", marks:2,
+   question:"The <body> tag contains the content that is actually displayed in the browser window.",
+   answer:true, explanation:"Everything visible on the page — text, images, forms, etc. — is placed inside <body>, while <head> holds metadata."},
+  {id:4, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:"Which syntax is used to add a comment in HTML?",
+   options:["<!-- comment -->","// comment","<comment> comment </comment>","/* comment */"],
+   answer:0, explanation:"HTML comments are written as <!-- comment --> and are not rendered by the browser."},
+  {id:5, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:"Which attribute is used to uniquely identify a single HTML element on a page?",
+   options:["class","id","name","key"],
+   answer:1, explanation:"The id attribute must be unique within a page, unlike class, which can be reused across many elements."},
+  {id:6, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:"Which tag is used to define a paragraph of text?",
+   options:["<p>","<para>","<text>","<pg>"],
+   answer:0, explanation:"<p> defines a paragraph; browsers add margin space above and below it by default."},
+  {id:7, section:"HTML Fundamentals", type:"true_false", marks:2,
+   question:"The <br> tag requires a matching closing tag, </br>, in HTML5.",
+   answer:false, explanation:"<br> is a void element — it never has content or a closing tag. Writing <br> or the self-closing <br/> is correct; </br> is not."},
+  {id:8, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:'In an <a> tag, what does the "href" attribute specify?',
+   options:["Alternative text for the link","The destination URL the link points to","The window the link opens in","The hover color of the link"],
+   answer:1, explanation:"href (\"hypertext reference\") holds the URL or path the link navigates to when clicked."},
+  {id:9, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:"Which tag is used to embed an image in a webpage?",
+   options:["<img>","<image>","<src>","<pic>"],
+   answer:0, explanation:"<img> is a self-closing tag that embeds an image using its src attribute."},
+  {id:10, section:"HTML Fundamentals", type:"mcq", marks:2,
+   question:"Which element is used to define an unordered (bulleted) list?",
+   options:["<ul>","<ol>","<list>","<dl>"],
+   answer:0, explanation:"<ul> creates an unordered list; each item inside is wrapped in <li>. <ol> creates a numbered list instead."},
+  {id:31, section:"HTML Fundamentals", type:"true_false", marks:3,
+   question:"TRICKY: In HTML, every attribute value must always be wrapped in quotation marks, or the browser will reject the page.",
+   answer:false, explanation:"Quoting attribute values is strongly recommended best practice, but HTML5 permits unquoted values when they don't contain spaces, quotes, or certain reserved characters (e.g. type=text is technically valid). The browser will not reject the page either way."},
+
+  // ---------- SECTION B — Forms & Tables (9 q · 23 marks) ----------
+  {id:11, section:"Forms & Tables", type:"mcq", marks:2,
+   question:"Which tag is used to create an HTML form that collects user input?",
+   options:["<form>","<input>","<field>","<fieldset>"],
+   answer:0, explanation:"<form> is the container element; it wraps inputs, labels, and a submit control, and defines how data is sent."},
+  {id:12, section:"Forms & Tables", type:"mcq", marks:3,
+   question:'Which "type" value on an <input> hides the characters a user types, for a password field?',
+   options:["text","password","secure","hidden"],
+   answer:1, explanation:'type="password" masks the entered characters. type="hidden" is unrelated — it hides the whole field, not the text.'},
+  {id:13, section:"Forms & Tables", type:"mcq", marks:2,
+   question:"Which tag creates a drop-down selection list?",
+   options:["<select>","<input>","<option>","<list>"],
+   answer:0, explanation:"<select> defines the drop-down; each choice inside it is an <option>."},
+  {id:14, section:"Forms & Tables", type:"mcq", marks:3,
+   question:"Inside a <select> element, which tag defines each individual choice?",
+   options:["<input>","<option>","<item>","<choice>"],
+   answer:1, explanation:"<option> represents one selectable item within a <select> dropdown."},
+  {id:15, section:"Forms & Tables", type:"mcq", marks:2,
+   question:"Which tag associates descriptive text with a form control for accessibility?",
+   options:["<label>","<caption>","<title>","<legend>"],
+   answer:0, explanation:"<label> (often linked via the for attribute) improves accessibility and lets clicking the text focus the control."},
+  {id:16, section:"Forms & Tables", type:"multi_select", marks:3,
+   question:"Select all of the following that are valid HTML table-related tags.",
+   options:["<table>","<tr>","<trow>","<td>","<tcell>"],
+   answer:[0,1,3], explanation:"<table>, <tr> (table row) and <td> (table data/cell) are real HTML tags. <trow> and <tcell> do not exist."},
+  {id:17, section:"Forms & Tables", type:"mcq", marks:2,
+   question:"Which attribute makes a table cell span across multiple columns?",
+   options:["rowspan","colspan","merge","span"],
+   answer:1, explanation:"colspan merges a cell across columns; rowspan merges a cell down across rows."},
+  {id:18, section:"Forms & Tables", type:"multi_select", marks:3,
+   question:'Select all of the following that are valid values for an <input> "type" attribute.',
+   options:["text","email","textarea","submit","dropdown"],
+   answer:[0,1,3], explanation:'"text", "email" and "submit" are all valid input types. Textarea and dropdown are separate elements (<textarea>, <select>), not input type values.'},
+  {id:32, section:"Forms & Tables", type:"mcq", marks:3,
+   question:"TRICKY: A developer wants a single form control that lets the user select more than one option from a fixed list — without using checkboxes. Which of the following actually achieves this?",
+   options:['Add the multiple attribute to a <select> element','Use <select type="multi">','Use several <select> elements grouped inside a <fieldset>','This cannot be done with <select> at all'],
+   answer:0, explanation:'Adding the multiple attribute (e.g. <select multiple>) turns a dropdown into a multi-choice list box. There is no type="multi" — that\'s a common misconception.'},
+
+  // ---------- SECTION C — Semantic HTML (6 q · 18 marks) ----------
+  {id:19, section:"Semantic HTML", type:"mcq", marks:3,
+   question:"Which element is intended to hold a page's primary navigation links?",
+   options:["<nav>","<menu>","<links>","<navbar>"],
+   answer:0, explanation:"<nav> is the semantic HTML5 element for a block of navigation links. <navbar> is not a real HTML tag."},
+  {id:20, section:"Semantic HTML", type:"true_false", marks:3,
+   question:"The <article> element represents a self-contained piece of content that could reasonably be distributed or reused independently (like a blog post or news story).",
+   answer:true, explanation:"That independence is exactly what distinguishes <article> from the more general <section> element."},
+  {id:21, section:"Semantic HTML", type:"mcq", marks:3,
+   question:"Which element is best suited for a sidebar containing tangentially related content or links?",
+   options:["<aside>","<section>","<div>","<nav>"],
+   answer:0, explanation:"<aside> semantically marks content that is related to, but separate from, the main flow — a classic sidebar use case."},
+  {id:22, section:"Semantic HTML", type:"multi_select", marks:3,
+   question:"Select all of the following that are semantic HTML5 elements.",
+   options:["<header>","<div>","<footer>","<span>","<section>"],
+   answer:[0,2,4], explanation:"<header>, <footer> and <section> describe the meaning of their content. <div> and <span> are generic, non-semantic containers."},
+  {id:23, section:"Semantic HTML", type:"mcq", marks:3,
+   question:"Which element typically wraps introductory content or navigational links at the top of a page or section?",
+   options:["<head>","<header>","<top>","<intro>"],
+   answer:1, explanation:"<header> is a visible, semantic block (often containing a logo, title, or nav) — not to be confused with the invisible metadata container <head>."},
+  {id:33, section:"Semantic HTML", type:"true_false", marks:3,
+   question:"TRICKY: <section> and <div> are interchangeable — you can always use whichever one you prefer, since both simply group content together.",
+   answer:false, explanation:"<div> is a purely generic, non-semantic container used for styling/scripting hooks. <section> should only be used for a thematic grouping of content that would logically appear in a document outline (typically with its own heading) — it is not a styling wrapper."},
+
+  // ---------- SECTION D — Code Analysis (6 q · 23 marks) ----------
+  {id:24, section:"Code Analysis", type:"code", marks:4,
+   codeSnippet:"<h1>Hello</h1>\n<p>Welcome to TeachGrow</p>",
+   question:"What will this code render on the page?",
+   options:["A single heading only, nothing else","A heading \"Hello\" followed by a paragraph \"Welcome to TeachGrow\"","A paragraph followed by a heading","Nothing — this is a syntax error"],
+   answer:1, explanation:"Both elements render, top to bottom: an <h1> heading reading \"Hello\", then a <p> paragraph reading \"Welcome to TeachGrow\"."},
+  {id:25, section:"Code Analysis", type:"code", marks:4,
+   codeSnippet:"<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
+   question:"What does this code produce?",
+   options:["A numbered list with two items","A bulleted list with two items, \"HTML\" and \"CSS\"","A table with two rows","A dropdown with two options"],
+   answer:1, explanation:"<ul> creates an unordered (bulleted) list; each <li> is one bullet item — here, \"HTML\" and \"CSS\"."},
+  {id:26, section:"Code Analysis", type:"code", marks:4,
+   codeSnippet:'<a href="https://teachgrow.com" target="_blank">Visit</a>',
+   question:"What happens when a user clicks this link?",
+   options:["It opens teachgrow.com in the same tab","It opens teachgrow.com in a new tab or window","It downloads the page as a file","Nothing happens — target is invalid"],
+   answer:1, explanation:'target="_blank" instructs the browser to open the linked page in a new browsing context (tab or window).'},
+  {id:27, section:"Code Analysis", type:"code", marks:3,
+   codeSnippet:'<img src="logo.png" alt="TeachGrow Logo">',
+   question:"What is the purpose of the alt attribute in this tag?",
+   options:["It sets the image's on-screen alignment","It provides alternative text if the image fails to load, and for screen readers","It sets the image's display size","It sets a tooltip background color"],
+   answer:1, explanation:"alt provides a text description used as a fallback when the image can't load and read aloud by screen readers for accessibility."},
+  {id:34, section:"Code Analysis", type:"code", marks:4,
+   codeSnippet:"<p>Item 1\n<p>Item 2",
+   question:"TRICKY: Neither <p> tag above is ever closed. What actually happens when a browser renders this?",
+   options:["The browser shows a fatal parse error and renders nothing","The browser auto-closes the first <p> the moment the second <p> starts, producing two separate paragraphs","The second <p> is nested inside the first, producing one paragraph","Only \"Item 1\" is displayed; \"Item 2\" is silently discarded"],
+   answer:1, explanation:"HTML has built-in error-recovery rules: <p> is one of several elements that browsers auto-close when a new block-level element (like another <p>) begins, even without an explicit </p>. Two separate paragraphs are rendered."},
+  {id:35, section:"Code Analysis", type:"code", marks:4,
+   codeSnippet:'<a href="#">Click <strong>here</strong></a>',
+   question:"TRICKY: What is wrong with this code?",
+   options:["<strong> is not allowed inside an <a> tag","The href=\"#\" syntax is invalid","Nothing is wrong — this is perfectly valid HTML, and the whole link (including the bold word) is clickable","The word \"here\" will not be clickable, only \"Click\" will"],
+   answer:2, explanation:"This is completely valid: inline elements like <strong> can be nested inside <a>, href=\"#\" is a valid (if inert) anchor link, and the entire content inside the <a> — including the bolded word — is clickable."},
+
+  // ---------- SECTION E — Practical Coding (5 q · 46 marks) ----------
+  {id:28, section:"Practical Coding", type:"coding", marks:10,
+   question:'Create a personal profile webpage containing: a heading "My Profile", a paragraph about yourself, and an unordered list with at least three hobbies.',
+   starterCode:
+`<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile</title>
+</head>
+<body>
+
+  <!-- Write your code here.
+       Requirements:
+       1. An <h1> heading that says "My Profile"
+       2. A <p> paragraph about yourself
+       3. A <ul> unordered list with at least 3 <li> hobbies -->
+
+</body>
+</html>`,
+   checks:[
+     {label:"<h1> heading present", type:"tag", tag:"h1", marks:2},
+     {label:'Heading text is "My Profile"', type:"text", tag:"h1", text:"my profile", marks:2},
+     {label:"<p> paragraph present", type:"tag", tag:"p", marks:2},
+     {label:"<ul> unordered list present", type:"tag", tag:"ul", marks:2},
+     {label:"At least 3 <li> items", type:"minCount", tag:"li", min:3, marks:2}
+   ]},
+  {id:29, section:"Practical Coding", type:"coding", marks:10,
+   question:"Create a student registration form with fields for name, email, password, gender, and course selection, plus a submit button.",
+   starterCode:
+`<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration</title>
+</head>
+<body>
+
+  <!-- Write your code here.
+       Requirements:
+       1. A <form>
+       2. An <input type="email"> for email
+       3. An <input type="password"> for password
+       4. A <select> for gender or course
+       5. A submit <button> (or <input type="submit">) -->
+
+</body>
+</html>`,
+   checks:[
+     {label:"<form> present", type:"tag", tag:"form", marks:2},
+     {label:'Email input (type="email") present', type:"attr", tag:"input", attr:"type", value:"email", marks:2},
+     {label:'Password input (type="password") present', type:"attr", tag:"input", attr:"type", value:"password", marks:2},
+     {label:"<select> present (gender / course)", type:"tag", tag:"select", marks:2},
+     {label:"Submit button present", type:"submitButton", marks:2}
+   ]},
+  {id:30, section:"Practical Coding", type:"coding", marks:10,
+   question:"Create a course table with a header row and at least three data rows, using rowspan or colspan at least once.",
+   starterCode:
+`<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Table</title>
+</head>
+<body>
+
+  <!-- Write your code here.
+       Requirements:
+       1. A <table>
+       2. A header row using <th>
+       3. At least 4 <tr> rows total (1 header + 3 data rows)
+       4. <td> data cells
+       5. rowspan or colspan used at least once -->
+
+</body>
+</html>`,
+   checks:[
+     {label:"<table> present", type:"tag", tag:"table", marks:2},
+     {label:"Header cell (<th>) present", type:"tag", tag:"th", marks:2},
+     {label:"At least 4 <tr> rows (1 header + 3 data)", type:"minCount", tag:"tr", min:4, marks:2},
+     {label:"<td> data cell present", type:"tag", tag:"td", marks:2},
+     {label:"rowspan or colspan used at least once", type:"attrEitherAny", tags:["td","th"], attrs:["rowspan","colspan"], marks:2}
+   ]},
+  {id:36, section:"Practical Coding", type:"coding", marks:8,
+   question:'Build a simple site navigation bar: a <header> element containing a <nav> element, with at least 3 links (<a> tags) inside the nav.',
+   starterCode:
+`<!DOCTYPE html>
+<html>
+<head>
+  <title>Navigation Bar</title>
+</head>
+<body>
+
+  <!-- Write your code here.
+       Requirements:
+       1. A <header> element
+       2. A <nav> element (inside the header)
+       3. At least 3 <a> links inside the nav
+       4. Each link should have a real href attribute -->
+
+</body>
+</html>`,
+   checks:[
+     {label:"<header> present", type:"tag", tag:"header", marks:2},
+     {label:"<nav> present", type:"tag", tag:"nav", marks:2},
+     {label:"At least 3 <a> links", type:"minCount", tag:"a", min:3, marks:2},
+     {label:"At least one link has an href attribute", type:"attrEitherAny", tags:["a"], attrs:["href"], marks:2}
+   ]},
+  {id:37, section:"Practical Coding", type:"coding", marks:8,
+   question:'Build a "Contact Us" section using semantic HTML: a <section> containing a heading and a paragraph with contact details, plus a <footer> with a copyright line.',
+   starterCode:
+`<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Us</title>
+</head>
+<body>
+
+  <!-- Write your code here.
+       Requirements:
+       1. A <section> element
+       2. A heading (e.g. <h2>) inside the section
+       3. A <p> paragraph with contact details
+       4. A <footer> element with a copyright note -->
+
+</body>
+</html>`,
+   checks:[
+     {label:"<section> present", type:"tag", tag:"section", marks:2},
+     {label:"<h2> heading present", type:"tag", tag:"h2", marks:2},
+     {label:"<p> paragraph present", type:"tag", tag:"p", marks:2},
+     {label:"<footer> present", type:"tag", tag:"footer", marks:2}
+   ]}
+];
+
+/* =====================================================
+   3. APPLICATION STATE
+   ===================================================== */
+let state = {
+  student:{name:"",roll:"",batch:""},
+  currentIndex:0,
+  answers:{},          // qid -> selected index / array / boolean
+  visited:{},          // qid -> true
+  flagged:{},          // qid -> true
+  codeStore:{},         // qid -> {code, submitted, evalResult}
+  startTimestamp:null,  // ms epoch when exam started
+  warnings:0,
+  submitted:false,
+  fullscreenWarned:false
+};
+let timerInterval = null;
+let pendingCodeSubmitQid = null;
+let reviewFilter = "all";
+
+/* =====================================================
+   4. LOCAL STORAGE
+   ===================================================== */
+function saveSession(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn("Could not save session", e); }
+}
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    return JSON.parse(raw);
+  }catch(e){ return null; }
+}
+function clearSession(){
+  localStorage.removeItem(STORAGE_KEY);
+}
+function loadHistory(){
+  try{
+    const raw = localStorage.getItem(HISTORY_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){ return []; }
+}
+function saveHistory(list){
+  try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); }
+  catch(e){ console.warn("Could not save history", e); }
+}
+
+/* =====================================================
+   5. STUDENT DETAILS
+   ===================================================== */
+function submitStudentDetails(){
+  const name = document.getElementById("inpName").value.trim();
+  const roll = document.getElementById("inpRoll").value.trim();
+  const batch = document.getElementById("inpBatch").value.trim();
+  let ok = true;
+  toggleErr("errName", !name); if(!name) ok=false;
+  toggleErr("errRoll", !roll); if(!roll) ok=false;
+  toggleErr("errBatch", !batch); if(!batch) ok=false;
+  if(!ok) return;
+  state.student = {name,roll,batch};
+  goTo("instructions");
+}
+function toggleErr(id, show){
+  document.getElementById(id).classList.toggle("show", show);
+}
+function onInstructionsCheck(){
+  document.getElementById("btnEnterExam").disabled = !document.getElementById("chkInstructions").checked;
+}
+function enterFullscreenGate(){
+  goTo("fsgate");
+}
+
+/* =====================================================
+   6. EXAM INITIALIZATION
+   ===================================================== */
+function beginExam(){
+  requestFullscreen();
+  state.startTimestamp = Date.now();
+  state.currentIndex = 0;
+  state.answers = {}; state.visited = {}; state.flagged = {}; state.codeStore = {};
+  state.warnings = 0; state.submitted = false;
+  saveSession();
+  goTo("exam");
+  renderQuestion();
+  renderNavigator();
+  startTimer();
+}
+function requestFullscreen(){
+  const el = document.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if(req){ try{ req.call(el); }catch(e){/* deterrence only — ignore if blocked */} }
+}
+
+/* Try to restore an in-progress session on load */
+function tryRestoreSession(){
+  const saved = loadSession();
+  if(saved && saved.startTimestamp && !saved.submitted){
+    const elapsed = (Date.now() - saved.startTimestamp)/1000;
+    if(elapsed < EXAM_CONFIG.duration){
+      state = saved;
+      goTo("exam");
+      renderQuestion();
+      renderNavigator();
+      startTimer();
+      showToast("Exam session restored successfully.");
+      return true;
+    }else{
+      // time had already run out while away — auto submit
+      state = saved;
+      goTo("exam");
+      renderQuestion();
+      renderNavigator();
+      finishSubmission();
+      return true;
+    }
+  }
+  return false;
+}
+
+/* =====================================================
+   7. TIMER
+   ===================================================== */
+function startTimer(){
+  clearInterval(timerInterval);
+  tickTimer();
+  timerInterval = setInterval(tickTimer, 1000);
+}
+function tickTimer(){
+  const elapsed = Math.floor((Date.now() - state.startTimestamp)/1000);
+  let remaining = EXAM_CONFIG.duration - elapsed;
+  if(remaining <= 0){
+    remaining = 0;
+    renderTimer(remaining);
+    clearInterval(timerInterval);
+    document.getElementById("modalTimeUp").classList.add("active");
+    return;
+  }
+  renderTimer(remaining);
+}
+function renderTimer(remaining){
+  const m = Math.floor(remaining/60).toString().padStart(2,"0");
+  const s = Math.floor(remaining%60).toString().padStart(2,"0");
+  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+  const box = document.getElementById("timerBox");
+  box.classList.remove("warn","crit");
+  if(remaining <= 60){ box.classList.add("crit"); }
+  else if(remaining <= 300){ box.classList.add("warn"); }
+}
+function timeRemainingSeconds(){
+  const elapsed = Math.floor((Date.now() - state.startTimestamp)/1000);
+  return Math.max(0, EXAM_CONFIG.duration - elapsed);
+}
+function formatMMSS(totalSeconds){
+  const m = Math.floor(totalSeconds/60).toString().padStart(2,"0");
+  const s = Math.floor(totalSeconds%60).toString().padStart(2,"0");
+  return `${m}:${s}`;
+}
+
+/* =====================================================
+   8. QUESTION RENDERING
+   ===================================================== */
+function currentQuestion(){ return QUESTION_BANK[state.currentIndex]; }
+
+function renderQuestion(){
+  const q = currentQuestion();
+  state.visited[q.id] = true;
+  const pane = document.getElementById("questionPane");
+
+  let html = `
+    <div class="q-meta">
+      <div>
+        <div class="q-section-tag">${escapeHtml(q.section)}</div>
+        <div class="q-count">QUESTION ${state.currentIndex+1} OF ${QUESTION_BANK.length}</div>
+      </div>
+      <div class="q-marks">${q.marks} MARK${q.marks>1?"S":""}</div>
+    </div>
+  `;
+
+  if(q.type==="code"){ html += `<div class="code-snippet">${escapeHtml(q.codeSnippet)}</div>`; }
+  html += `<div class="q-text">${escapeHtml(q.question)}</div>`;
+
+  if(q.type==="mcq" || q.type==="code"){
+    html += renderOmrOptions(q, false);
+  }else if(q.type==="multi_select"){
+    html += `<div class="select-hint">Select all correct answers.</div>`;
+    html += renderOmrOptions(q, true);
+  }else if(q.type==="true_false"){
+    html += renderTrueFalse(q);
+  }else if(q.type==="coding"){
+    html += renderCodingBlock(q);
+  }
+
+  html += `
+    <div class="q-actions-row">
+      <div class="q-actions-left">
+        <button class="btn flag-btn ${state.flagged[q.id]?"active":""}" id="flagBtn" onclick="toggleFlag()">🚩 ${state.flagged[q.id]?"FLAGGED":"MARK FOR REVIEW"}</button>
+        ${q.type!=="coding" ? `<button class="btn" onclick="clearAnswer()">CLEAR ANSWER</button>` : ``}
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" ${state.currentIndex===0?"disabled":""} onclick="goPrev()">← PREVIOUS</button>
+      ${state.currentIndex === QUESTION_BANK.length-1
+        ? `<button class="btn btn-danger" onclick="openSubmitModal()">SUBMIT EXAMINATION</button>`
+        : `<button class="btn btn-primary" onclick="goNext()">NEXT →</button>`}
+    </div>
+  `;
+
+  pane.innerHTML = html;
+
+  if(q.type==="coding"){ setupCodeEditor(q); }
+
+  saveSession();
+  renderNavigator();
+}
+
+function renderOmrOptions(q, multi){
+  const letters = ["A","B","C","D","E","F"];
+  const selected = state.answers[q.id];
+  return q.options.map((opt,i)=>{
+    const isSel = multi ? (Array.isArray(selected) && selected.includes(i)) : (selected===i);
+    return `
+      <div class="omr-option ${multi?"omr-multi":""} ${isSel?"selected":""}" onclick="${multi?`toggleMultiAnswer(${i})`:`selectAnswer(${i})`}">
+        <div class="omr-bubble"><div class="omr-bubble-inner"></div></div>
+        <div class="omr-letter">${letters[i]}</div>
+        <div class="omr-text">${escapeHtml(opt)}</div>
+      </div>`;
+  }).join("");
+}
+function renderTrueFalse(q){
+  const selected = state.answers[q.id];
+  const opts = [{v:true,label:"True"},{v:false,label:"False"}];
+  return opts.map((o,i)=>{
+    const isSel = selected===o.v;
+    return `
+      <div class="omr-option ${isSel?"selected":""}" onclick="selectTrueFalse(${o.v})">
+        <div class="omr-bubble"><div class="omr-bubble-inner"></div></div>
+        <div class="omr-letter">${i===0?"T":"F"}</div>
+        <div class="omr-text">${o.label}</div>
+      </div>`;
+  }).join("");
+}
+
+/* =====================================================
+   9. ANSWER HANDLING
+   ===================================================== */
+function selectAnswer(i){
+  const q = currentQuestion();
+  state.answers[q.id] = i;
+  saveSession();
+  renderQuestion();
+}
+function selectTrueFalse(v){
+  const q = currentQuestion();
+  state.answers[q.id] = v;
+  saveSession();
+  renderQuestion();
+}
+function toggleMultiAnswer(i){
+  const q = currentQuestion();
+  let arr = Array.isArray(state.answers[q.id]) ? state.answers[q.id].slice() : [];
+  const idx = arr.indexOf(i);
+  if(idx>=0){ arr.splice(idx,1); } else { arr.push(i); }
+  state.answers[q.id] = arr;
+  saveSession();
+  renderQuestion();
+}
+function clearAnswer(){
+  const q = currentQuestion();
+  delete state.answers[q.id];
+  saveSession();
+  renderQuestion();
+}
+function isAnswered(q){
+  if(q.type==="coding"){ return !!(state.codeStore[q.id] && state.codeStore[q.id].submitted); }
+  const a = state.answers[q.id];
+  if(a===undefined || a===null) return false;
+  if(Array.isArray(a)) return a.length>0;
+  return true;
+}
+
+/* =====================================================
+   10. QUESTION NAVIGATOR
+   ===================================================== */
+function renderNavigator(){
+  const grid = document.getElementById("navGrid");
+  let html = "";
+  let answeredCount=0, flaggedCount=0;
+  QUESTION_BANK.forEach((q,i)=>{
+    const answered = isAnswered(q);
+    const flagged = !!state.flagged[q.id];
+    const visited = !!state.visited[q.id];
+    const current = i===state.currentIndex;
+    if(answered) answeredCount++;
+    if(flagged) flaggedCount++;
+    let cls = "nav-cell";
+    if(visited) cls += " visited";
+    if(answered) cls += " answered";
+    if(flagged) cls += " flagged";
+    if(current) cls += " current";
+    html += `<div class="${cls}" onclick="jumpTo(${i})">${(i+1).toString().padStart(2,"0")}</div>`;
+  });
+  grid.innerHTML = html;
+  document.getElementById("sumAnswered").textContent = answeredCount;
+  document.getElementById("sumFlagged").textContent = flaggedCount;
+}
+function jumpTo(i){
+  state.currentIndex = i;
+  renderQuestion();
+}
+function goPrev(){ if(state.currentIndex>0){ state.currentIndex--; renderQuestion(); } }
+function goNext(){ if(state.currentIndex<QUESTION_BANK.length-1){ state.currentIndex++; renderQuestion(); } }
+
+/* =====================================================
+   11. FLAGGING
+   ===================================================== */
+function toggleFlag(){
+  const q = currentQuestion();
+  state.flagged[q.id] = !state.flagged[q.id];
+  saveSession();
+  renderQuestion();
+}
+
+/* =====================================================
+   12. CODE EDITOR
+   ===================================================== */
+function renderCodingBlock(q){
+  const store = state.codeStore[q.id];
+  const submittedTag = store && store.submitted ? `<span class="verdict correct" style="margin-left:10px;">CODE SUBMITTED</span>` : "";
+  return `
+    <div class="editor-wrap">
+      <div class="editor-tabs"><div class="editor-tab active">HTML EDITOR ${submittedTag}</div></div>
+      <textarea class="code-editor-area" id="codeEditor" spellcheck="false">${escapeHtml(store ? store.code : q.starterCode)}</textarea>
+      <div class="editor-actions">
+        <button class="btn btn-primary" onclick="runCode()">▶ RUN CODE</button>
+        <button class="btn" onclick="resetCode()">RESET</button>
+        <button class="btn btn-danger" onclick="openCodeSubmitModal()">SUBMIT CODE</button>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label">LIVE PREVIEW</div>
+      <iframe class="preview-frame" id="previewFrame" title="Live HTML Preview" sandbox="allow-same-origin"></iframe>
+    </div>
+  `;
+}
+function setupCodeEditor(q){
+  const editor = document.getElementById("codeEditor");
+  if(!editor) return;
+  // Ensure copy/paste/select works inside the editor even though the exam
+  // surface globally discourages it (see section 14 below).
+  ["copy","cut","paste","contextmenu"].forEach(evt=>{
+    editor.addEventListener(evt, e=> e.stopPropagation());
+  });
+  editor.addEventListener("input", ()=>{
+    const store = state.codeStore[q.id] || {code:q.starterCode, submitted:false, evalResult:null};
+    store.code = editor.value;
+    state.codeStore[q.id] = store;
+    saveSession();
+    renderNavigator();
+  });
+  runCode(); // show initial preview
+}
+function runCode(){
+  const editor = document.getElementById("codeEditor");
+  const frame = document.getElementById("previewFrame");
+  if(!editor || !frame) return;
+  frame.srcdoc = editor.value; // safe local rendering — no external compiler used
+}
+function resetCode(){
+  const q = currentQuestion();
+  const editor = document.getElementById("codeEditor");
+  editor.value = q.starterCode;
+  state.codeStore[q.id] = {code:q.starterCode, submitted:false, evalResult:null};
+  saveSession();
+  runCode();
+  renderNavigator();
+}
+function openCodeSubmitModal(){
+  pendingCodeSubmitQid = currentQuestion().id;
+  document.getElementById("modalCodeSubmit").classList.add("active");
+}
+function confirmCodeSubmit(){
+  const q = QUESTION_BANK.find(x=>x.id===pendingCodeSubmitQid);
+  const editor = document.getElementById("codeEditor");
+  const code = editor ? editor.value : (state.codeStore[q.id]?.code || q.starterCode);
+  const evalResult = evaluateCode(code, q.checks);
+  state.codeStore[q.id] = {code, submitted:true, evalResult};
+  saveSession();
+  closeModal("modalCodeSubmit");
+  showToast("Code submitted for Question " + (QUESTION_BANK.findIndex(x=>x.id===q.id)+1) + ".");
+  renderQuestion();
+}
+
+/* =====================================================
+   13. CODE EVALUATION (simple rule-based grader)
+   ===================================================== */
+function evaluateCode(code, checks){
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(code, "text/html");
+  const results = checks.map(check=>{
+    let pass = false;
+    try{
+      if(check.type==="tag"){
+        pass = doc.getElementsByTagName(check.tag).length > 0;
+      }else if(check.type==="text"){
+        const els = doc.getElementsByTagName(check.tag);
+        pass = Array.from(els).some(el => (el.textContent||"").toLowerCase().includes(check.text.toLowerCase()));
+      }else if(check.type==="minCount"){
+        pass = doc.getElementsByTagName(check.tag).length >= check.min;
+      }else if(check.type==="attr"){
+        const els = doc.getElementsByTagName(check.tag);
+        pass = Array.from(els).some(el => (el.getAttribute(check.attr)||"").toLowerCase() === check.value.toLowerCase());
+      }else if(check.type==="submitButton"){
+        const hasButton = doc.getElementsByTagName("button").length > 0;
+        const hasSubmitInput = Array.from(doc.getElementsByTagName("input")).some(el => (el.getAttribute("type")||"").toLowerCase()==="submit");
+        pass = hasButton || hasSubmitInput;
+      }else if(check.type==="attrEitherAny"){
+        pass = check.tags.some(tag =>
+          Array.from(doc.getElementsByTagName(tag)).some(el =>
+            check.attrs.some(a => el.hasAttribute(a))
+          )
+        );
+      }
+    }catch(e){ pass = false; }
+    return {label:check.label, pass, marks: pass ? check.marks : 0, possible: check.marks};
+  });
+  const total = results.reduce((s,r)=>s+r.marks,0);
+  const possible = results.reduce((s,r)=>s+r.possible,0);
+  return {results, total, possible};
+}
+
+/* =====================================================
+   14. ANTI-CHEATING MONITORING
+   ===================================================== */
+// NOTE: The measures below are browser-level DETERRENCE and monitoring only.
+// They cannot fully prevent a determined student from switching apps or
+// bypassing client-side restrictions using developer tools. They should be
+// presented to students as classroom mock-test deterrents, not secure proctoring.
+
+document.addEventListener("visibilitychange", ()=>{
+  if(document.hidden && isExamActive()){
+    registerWarning("You have left the examination window.");
+  }
+});
+document.addEventListener("fullscreenchange", ()=>{
+  if(isExamActive() && !document.fullscreenElement && !state.fullscreenWarned){
+    state.fullscreenWarned = true;
+    registerWarning("You have exited fullscreen mode.");
+    setTimeout(()=>{ state.fullscreenWarned = false; }, 3000);
+  }
+});
+function isExamActive(){
+  return document.getElementById("screen-exam").classList.contains("active") && !state.submitted;
+}
+function registerWarning(message){
+  state.warnings++;
+  saveSession();
+  showWarning(`${message} Warnings: ${state.warnings} / ${EXAM_CONFIG.maxWarnings}`);
+  if(state.warnings >= EXAM_CONFIG.maxWarnings){
+    finishSubmission();
+  }
+}
+function showWarning(text){
+  const banner = document.getElementById("warningBanner");
+  document.getElementById("warningText").textContent = text;
+  banner.classList.add("show");
+  setTimeout(()=> banner.classList.remove("show"), 4000);
+}
+// Deterrence: disable right-click / copy / cut / paste on the exam surface,
+// but NOT inside the code editor (handled separately in setupCodeEditor via stopPropagation).
+["contextmenu","copy","cut","paste"].forEach(evt=>{
+  document.addEventListener(evt, e=>{
+    if(isExamActive() && !(e.target && e.target.id==="codeEditor")){
+      e.preventDefault();
+    }
+  });
+});
+
+/* =====================================================
+   15. SUBMISSION
+   ===================================================== */
+function openSubmitModal(){
+  const answered = QUESTION_BANK.filter(isAnswered).length;
+  const unanswered = QUESTION_BANK.length - answered;
+  const flagged = Object.keys(state.flagged).filter(k=>state.flagged[k]).length;
+  document.getElementById("msAnswered").textContent = answered;
+  document.getElementById("msUnanswered").textContent = unanswered;
+  document.getElementById("msFlagged").textContent = flagged;
+  document.getElementById("msTime").textContent = formatMMSS(timeRemainingSeconds());
+  document.getElementById("modalSubmit").classList.add("active");
+}
+function finalSubmit(){
+  closeModal("modalSubmit");
+  finishSubmission();
+}
+function finishSubmission(){
+  if(state.submitted) return;
+  state.submitted = true;
+  clearInterval(timerInterval);
+  if(document.fullscreenElement && document.exitFullscreen){
+    document.exitFullscreen().catch(()=>{});
+  }
+  const scoring = computeScore();
+  const attempt = {
+    student: state.student,
+    exam: EXAM_CONFIG.title,
+    date: new Date().toISOString(),
+    score: scoring.marksObtained,
+    total: EXAM_CONFIG.totalMarks,
+    percentage: scoring.percentage,
+    status: scoring.passed ? "PASSED" : "NEEDS IMPROVEMENT",
+    timeTaken: scoring.timeTakenLabel,
+    correct: scoring.correct,
+    wrong: scoring.wrong,
+    unanswered: scoring.unanswered,
+    snapshot: { answers: state.answers, codeStore: state.codeStore }
+  };
+  const history = loadHistory();
+  history.unshift(attempt);
+  saveHistory(history);
+
+  window.__lastScoring = scoring;
+  window.__lastAttempt = attempt;
+
+  clearSession();
+  renderResult(scoring);
+  goTo("result");
+}
+
+/* =====================================================
+   16. SCORING
+   ===================================================== */
+function computeScore(){
+  let marksObtained = 0, correct = 0, wrong = 0, unanswered = 0;
+  QUESTION_BANK.forEach(q=>{
+    if(q.type==="coding"){
+      const store = state.codeStore[q.id];
+      if(store && store.submitted && store.evalResult){
+        marksObtained += store.evalResult.total;
+        if(store.evalResult.total >= store.evalResult.possible) correct++;
+        else if(store.evalResult.total===0) unanswered++;
+        else wrong++; // partial credit counted as "wrong" bucket for the summary tally
+      }else{
+        unanswered++;
+      }
+      return;
+    }
+    const a = state.answers[q.id];
+    const answered = isAnswered(q);
+    if(!answered){ unanswered++; return; }
+    let isCorrect = false;
+    if(q.type==="mcq" || q.type==="code"){ isCorrect = a===q.answer; }
+    else if(q.type==="true_false"){ isCorrect = a===q.answer; }
+    else if(q.type==="multi_select"){
+      const correctSet = q.answer.slice().sort().join(",");
+      const givenSet = (a||[]).slice().sort().join(",");
+      isCorrect = correctSet===givenSet;
+    }
+    if(isCorrect){ marksObtained += q.marks; correct++; }
+    else{ wrong++; }
+  });
+  const percentage = Math.round((marksObtained/EXAM_CONFIG.totalMarks)*1000)/10;
+  const passed = percentage >= EXAM_CONFIG.passingPercentage;
+  const timeTakenSeconds = EXAM_CONFIG.duration - timeRemainingSeconds();
+  return {
+    marksObtained, correct, wrong, unanswered, percentage, passed,
+    timeTakenLabel: formatMMSS(Math.max(0,timeTakenSeconds))
+  };
+}
+
+/* =====================================================
+   17. RESULT
+   ===================================================== */
+function renderResult(scoring){
+  document.getElementById("resultScore").textContent = `${scoring.marksObtained} / ${EXAM_CONFIG.totalMarks}`;
+  document.getElementById("resultPct").textContent = `${scoring.percentage}%`;
+  const statusEl = document.getElementById("resultStatus");
+  statusEl.textContent = scoring.passed ? "PASSED" : "NEEDS IMPROVEMENT";
+  statusEl.className = "status-badge " + (scoring.passed ? "pass" : "fail");
+  document.getElementById("rCorrect").textContent = scoring.correct;
+  document.getElementById("rWrong").textContent = scoring.wrong;
+  document.getElementById("rUnanswered").textContent = scoring.unanswered;
+  document.getElementById("rTime").textContent = scoring.timeTakenLabel;
+  document.getElementById("progressFill").style.width = Math.min(100,scoring.percentage) + "%";
+}
+
+/* =====================================================
+   18. ANSWER REVIEW
+   ===================================================== */
+function setReviewFilter(f){
+  reviewFilter = f;
+  document.querySelectorAll(".review-filter .chip").forEach(c=>c.classList.toggle("active", c.dataset.filter===f));
+  renderReview();
+}
+function renderReview(){
+  const container = document.getElementById("reviewContainer");
+  const attempt = window.__lastAttempt;
+  const snapshot = attempt ? attempt.snapshot : {answers: state.answers, codeStore: state.codeStore};
+  let html = "";
+  QUESTION_BANK.forEach((q,i)=>{
+    let verdictLabel, verdictClass;
+    if(q.type==="coding"){
+      const store = snapshot.codeStore[q.id];
+      if(store && store.submitted && store.evalResult){
+        if(store.evalResult.total>=store.evalResult.possible){ verdictLabel="FULL MARKS"; verdictClass="correct"; }
+        else if(store.evalResult.total===0){ verdictLabel="NOT ATTEMPTED"; verdictClass="skipped"; }
+        else { verdictLabel="PARTIAL"; verdictClass="wrong"; }
+      }else{ verdictLabel="NOT ATTEMPTED"; verdictClass="skipped"; }
+    }else{
+      const a = snapshot.answers[q.id];
+      const answered = (a!==undefined && a!==null && !(Array.isArray(a)&&a.length===0));
+      if(!answered){ verdictLabel="NOT ATTEMPTED"; verdictClass="skipped"; }
+      else{
+        let isCorrect=false;
+        if(q.type==="mcq"||q.type==="code") isCorrect = a===q.answer;
+        else if(q.type==="true_false") isCorrect = a===q.answer;
+        else if(q.type==="multi_select"){
+          const cs=q.answer.slice().sort().join(","); const gs=(a||[]).slice().sort().join(",");
+          isCorrect = cs===gs;
+        }
+        verdictLabel = isCorrect? "CORRECT":"WRONG"; verdictClass = isCorrect?"correct":"wrong";
+      }
+    }
+    const filterKey = verdictClass==="correct"?"correct":(verdictClass==="wrong"?"wrong":"skipped");
+    if(reviewFilter!=="all" && reviewFilter!==filterKey) return;
+
+    html += `<div class="review-item">
+      <div class="review-head">
+        <div class="review-num">QUESTION ${(i+1).toString().padStart(2,"0")} · ${escapeHtml(q.section)} · ${q.marks} MARK${q.marks>1?"S":""}</div>
+        <div class="verdict ${verdictClass}">${verdictClass==="correct"?"✓ ":verdictClass==="wrong"?"✕ ":""}${verdictLabel}</div>
+      </div>
+      <div class="review-q">${escapeHtml(q.question)}</div>`;
+
+    if(q.type==="code"){ html += `<div class="code-snippet" style="margin-bottom:14px;">${escapeHtml(q.codeSnippet)}</div>`; }
+
+    if(q.type==="coding"){
+      const store = snapshot.codeStore[q.id];
+      html += `<div class="answer-row"><b>YOUR CODE</b></div>`;
+      html += `<div class="review-code">${escapeHtml(store ? store.code : "(not attempted)")}</div>`;
+      if(store && store.submitted){
+        html += `<div class="answer-row" style="margin-top:12px;"><b>LIVE OUTPUT</b></div>`;
+        html += `<div class="preview-wrap"><iframe class="preview-frame" style="height:160px;" sandbox="allow-same-origin" srcdoc="${escapeHtml(store.code)}"></iframe></div>`;
+        html += `<table class="eval-table"><tr><th>Requirement</th><th>Result</th><th>Marks</th></tr>`;
+        store.evalResult.results.forEach(r=>{
+          html += `<tr><td>${escapeHtml(r.label)}</td><td class="${r.pass?'eval-pass':'eval-fail'}">${r.pass?"✓":"✕"}</td><td>${r.marks}/${r.possible}</td></tr>`;
+        });
+        html += `<tr><td><b>Total</b></td><td></td><td><b>${store.evalResult.total} / ${store.evalResult.possible}</b></td></tr></table>`;
+      }
+    }else{
+      const optLabel = (val)=>{
+        if(q.type==="true_false") return val===true?"True":(val===false?"False":"—");
+        if(Array.isArray(val)) return val.map(idx=>q.options[idx]).join(", ") || "—";
+        return (val!==undefined && q.options && q.options[val]!==undefined) ? q.options[val] : "—";
+      };
+      const yourAns = snapshot.answers[q.id];
+      const yourAnswered = (yourAns!==undefined && yourAns!==null && !(Array.isArray(yourAns)&&yourAns.length===0));
+      html += `<div class="answer-row"><b>YOUR ANSWER</b>${yourAnswered ? escapeHtml(optLabel(yourAns)) : "Not attempted"}</div>`;
+      html += `<div class="answer-row"><b>CORRECT ANSWER</b>${escapeHtml(optLabel(q.answer))}</div>`;
+      if(q.explanation){ html += `<div class="explain-box">${escapeHtml(q.explanation)}</div>`; }
+    }
+    html += `</div>`;
+  });
+  container.innerHTML = html || `<div class="empty-state">No questions match this filter.</div>`;
+}
+
+/* =====================================================
+   19. ATTEMPT HISTORY
+   ===================================================== */
+function renderHistory(){
+  const container = document.getElementById("historyContainer");
+  const history = loadHistory();
+  if(history.length===0){
+    container.innerHTML = `<div class="empty-state">No previous attempts yet. Complete an examination to see it here.</div>`;
+    return;
+  }
+  let html = `<div class="card" style="padding:0;overflow-x:auto;"><table class="history-table"><thead><tr>
+    <th>Date</th><th>Student</th><th>Exam</th><th>Score</th><th>Status</th><th></th>
+  </tr></thead><tbody>`;
+  history.forEach((a,idx)=>{
+    const d = new Date(a.date);
+    const dateLabel = d.toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"});
+    html += `<tr>
+      <td>${dateLabel}</td>
+      <td>${escapeHtml(a.student?.name||"—")}</td>
+      <td>${escapeHtml(a.exam)}</td>
+      <td>${a.score}/${a.total}</td>
+      <td><span class="pill ${a.status==='PASSED'?'pill-pass':'pill-fail'}">${a.status}</span></td>
+      <td><button class="btn btn-sm" onclick="viewPastResult(${idx})">VIEW RESULT</button></td>
+    </tr>`;
+  });
+  html += `</tbody></table></div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
+    <button class="btn btn-sm" onclick="exportHistoryToExcel()">⬇ EXPORT ALL RESULTS (EXCEL)</button>
+    <button class="btn btn-sm" onclick="openClearHistory()">CLEAR HISTORY</button>
+  </div>`;
+  container.innerHTML = html;
+}
+function viewPastResult(idx){
+  const history = loadHistory();
+  const attempt = history[idx];
+  if(!attempt) return;
+  window.__lastAttempt = attempt;
+  window.__lastScoring = {
+    marksObtained: attempt.score, correct: attempt.correct, wrong: attempt.wrong,
+    unanswered: attempt.unanswered, percentage: attempt.percentage,
+    passed: attempt.status==="PASSED", timeTakenLabel: attempt.timeTaken
+  };
+  renderResult(window.__lastScoring);
+  goTo("result");
+}
+function openClearHistory(){ document.getElementById("modalClearHistory").classList.add("active"); }
+function confirmClearHistory(){
+  saveHistory([]);
+  closeModal("modalClearHistory");
+  renderHistory();
+  showToast("Attempt history cleared.");
+}
+
+/* =====================================================
+   20. EXCEL EXPORT (student performance report)
+   ===================================================== */
+function optionLabelFor(q, val){
+  if(q.type==="true_false") return val===true?"True":(val===false?"False":"—");
+  if(Array.isArray(val)) return val.map(idx=>q.options[idx]).join(", ") || "—";
+  if(q.type==="coding") return undefined; // handled separately
+  return (val!==undefined && q.options && q.options[val]!==undefined) ? q.options[val] : "—";
+}
+// Builds one row per question for a given attempt (student/date/scoring + snapshot of answers).
+function buildQuestionRows(attempt){
+  const snapshot = attempt.snapshot || {answers:{}, codeStore:{}};
+  return QUESTION_BANK.map((q,i)=>{
+    let yourAnswer, correctAnswer, marksObtained, verdict;
+    if(q.type==="coding"){
+      const store = snapshot.codeStore ? snapshot.codeStore[q.id] : undefined;
+      if(store && store.submitted && store.evalResult){
+        yourAnswer = "(code submitted — see review)";
+        correctAnswer = "(auto-graded against " + store.evalResult.results.length + " requirement(s))";
+        marksObtained = store.evalResult.total;
+        verdict = store.evalResult.total>=store.evalResult.possible ? "CORRECT" : (store.evalResult.total===0 ? "NOT ATTEMPTED" : "PARTIAL");
+      }else{
+        yourAnswer = "(not attempted)";
+        correctAnswer = "(auto-graded)";
+        marksObtained = 0;
+        verdict = "NOT ATTEMPTED";
+      }
+    }else{
+      const a = snapshot.answers ? snapshot.answers[q.id] : undefined;
+      const answered = (a!==undefined && a!==null && !(Array.isArray(a)&&a.length===0));
+      correctAnswer = optionLabelFor(q, q.answer);
+      if(!answered){
+        yourAnswer = "Not attempted"; marksObtained = 0; verdict = "NOT ATTEMPTED";
+      }else{
+        yourAnswer = optionLabelFor(q, a);
+        let isCorrect=false;
+        if(q.type==="mcq"||q.type==="code") isCorrect = a===q.answer;
+        else if(q.type==="true_false") isCorrect = a===q.answer;
+        else if(q.type==="multi_select"){
+          const cs=q.answer.slice().sort().join(","); const gs=(a||[]).slice().sort().join(",");
+          isCorrect = cs===gs;
+        }
+        marksObtained = isCorrect ? q.marks : 0;
+        verdict = isCorrect ? "CORRECT" : "WRONG";
+      }
+    }
+    return {
+      "Q.No": i+1,
+      "Section": q.section,
+      "Type": q.type,
+      "Question": q.question,
+      "Marks (Max)": q.marks,
+      "Marks Obtained": marksObtained,
+      "Your Answer": yourAnswer,
+      "Correct Answer": correctAnswer,
+      "Verdict": verdict
+    };
+  });
+}
+function exportResultToExcel(){
+  const attempt = window.__lastAttempt;
+  const scoring = window.__lastScoring;
+  if(!attempt || !scoring){ showToast("No result available to export yet."); return; }
+  if(typeof XLSX==="undefined"){ showToast("Excel export library failed to load — check your internet connection."); return; }
+
+  const summaryRows = [
+    {"Field":"Student Name", "Value": attempt.student?.name || "—"},
+    {"Field":"Roll Number", "Value": attempt.student?.roll || "—"},
+    {"Field":"Batch / Class", "Value": attempt.student?.batch || "—"},
+    {"Field":"Exam", "Value": attempt.exam},
+    {"Field":"Date", "Value": new Date(attempt.date).toLocaleString()},
+    {"Field":"Score", "Value": `${scoring.marksObtained} / ${EXAM_CONFIG.totalMarks}`},
+    {"Field":"Percentage", "Value": `${scoring.percentage}%`},
+    {"Field":"Status", "Value": scoring.passed ? "PASSED" : "NEEDS IMPROVEMENT"},
+    {"Field":"Correct Answers", "Value": scoring.correct},
+    {"Field":"Wrong Answers", "Value": scoring.wrong},
+    {"Field":"Unanswered", "Value": scoring.unanswered},
+    {"Field":"Time Taken", "Value": scoring.timeTakenLabel}
+  ];
+
+  const wb = XLSX.utils.book_new();
+  const wsSummary = XLSX.utils.json_to_sheet(summaryRows, {skipHeader:true});
+  wsSummary["!cols"] = [{wch:20},{wch:40}];
+  XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
+
+  const wsQuestions = XLSX.utils.json_to_sheet(buildQuestionRows(attempt));
+  wsQuestions["!cols"] = [{wch:6},{wch:18},{wch:10},{wch:55},{wch:11},{wch:14},{wch:30},{wch:30},{wch:14}];
+  XLSX.utils.book_append_sheet(wb, wsQuestions, "Question-wise Report");
+
+  const safeName = (attempt.student?.name || "student").replace(/[^a-z0-9]+/gi,"_");
+  XLSX.writeFile(wb, `${safeName}_performance_report.xlsx`);
+  showToast("Performance report downloaded.");
+}
+function exportHistoryToExcel(){
+  if(typeof XLSX==="undefined"){ showToast("Excel export library failed to load — check your internet connection."); return; }
+  const history = loadHistory();
+  if(history.length===0){ showToast("No attempts to export yet."); return; }
+
+  const rows = history.map(a=>({
+    "Date": new Date(a.date).toLocaleString(),
+    "Student Name": a.student?.name || "—",
+    "Roll Number": a.student?.roll || "—",
+    "Batch / Class": a.student?.batch || "—",
+    "Exam": a.exam,
+    "Score": a.score,
+    "Total Marks": a.total,
+    "Percentage": a.percentage,
+    "Status": a.status,
+    "Correct": a.correct,
+    "Wrong": a.wrong,
+    "Unanswered": a.unanswered,
+    "Time Taken": a.timeTaken
+  }));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(rows);
+  ws["!cols"] = [{wch:18},{wch:20},{wch:14},{wch:16},{wch:30},{wch:8},{wch:11},{wch:11},{wch:18},{wch:9},{wch:9},{wch:11},{wch:10}];
+  XLSX.utils.book_append_sheet(wb, ws, "All Attempts");
+  XLSX.writeFile(wb, "teachgrow_all_student_results.xlsx");
+  showToast("Class performance report downloaded.");
+}
+
+/* =====================================================
+   20b. UI HELPERS
+   ===================================================== */
+function goTo(name){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("screen-"+name).classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+  if(name==="home"){ renderHistory(); }
+  if(name==="review"){ reviewFilter="all"; document.querySelectorAll(".review-filter .chip").forEach(c=>c.classList.toggle("active",c.dataset.filter==="all")); renderReview(); }
+}
+function goHomeFromResult(){
+  // reset transient per-attempt state so a fresh exam starts clean
+  state = {student:{name:"",roll:"",batch:""},currentIndex:0,answers:{},visited:{},flagged:{},codeStore:{},
+           startTimestamp:null,warnings:0,submitted:false,fullscreenWarned:false};
+  document.getElementById("inpName").value="";
+  document.getElementById("inpRoll").value="";
+  document.getElementById("inpBatch").value="";
+  document.getElementById("chkInstructions").checked=false;
+  document.getElementById("btnEnterExam").disabled=true;
+  goTo("home");
+}
+function closeModal(id){ document.getElementById(id).classList.remove("active"); }
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=> t.classList.remove("show"), 3000);
+}
+function escapeHtml(str){
+  if(str===undefined || str===null) return "";
+  return String(str)
+    .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#39;");
+}
+
+/* Keyboard shortcuts — ignored while typing in inputs / the code editor */
+document.addEventListener("keydown", (e)=>{
+  if(!isExamActive()) return;
+  const tag = (e.target && e.target.tagName) || "";
+  if(tag==="TEXTAREA" || tag==="INPUT" || tag==="SELECT") return;
+  if(e.key==="ArrowLeft") goPrev();
+  if(e.key==="ArrowRight") goNext();
+});
+
+/* =====================================================
+   BOOTSTRAP
+   ===================================================== */
+(function init(){
+  // Keep the home-screen stats, instructions text, and review-filter chip in
+  // sync with QUESTION_BANK / EXAM_CONFIG, so editing the question bank never
+  // requires hunting down hardcoded numbers elsewhere in the page.
+  const qCount = QUESTION_BANK.length;
+  const maxMarks = EXAM_CONFIG.totalMarks;
+  ["statTotalQ","instTotalQ","instTotalQ2"].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.textContent = qCount;
+  });
+  ["statMaxMarks","instMaxMarks","instMaxMarks2"].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.textContent = maxMarks;
+  });
+  const chip = document.getElementById("reviewAllChip");
+  if(chip) chip.textContent = "All " + qCount;
+
+  if(!tryRestoreSession()){
+    goTo("home");
+  }
+})();
+</script>
+</body>
+</html>
